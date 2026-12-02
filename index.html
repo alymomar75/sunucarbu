@@ -142,6 +142,85 @@
       font-size: 0.8rem; text-align: center;
     }
     #notice.on { opacity: 1; }
+    #launchIntro {
+      position: fixed; inset: 0; z-index: 20000; display: grid; place-items: center;
+      overflow: hidden; isolation: isolate; color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 50% 38%, rgba(12,82,105,.72), transparent 46%),
+        linear-gradient(145deg, #061b34 0%, #0b315d 58%, #075338 100%);
+      opacity: 1; visibility: visible; transition: opacity .48s ease, visibility .48s ease;
+    }
+    #launchIntro.is-leaving { opacity: 0; visibility: hidden; }
+    #launchIntro::before, #launchIntro::after {
+      content: ""; position: absolute; z-index: -1; width: 52vmin; height: 52vmin;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,.09);
+    }
+    #launchIntro::before { transform: translate(-31vw, 23vh) scale(1.4); }
+    #launchIntro::after { transform: translate(32vw, -27vh) scale(.9); }
+    .launch-content {
+      display: grid; justify-items: center; text-align: center; padding: 28px;
+      transform: translateY(-2vh);
+    }
+    .launch-logo {
+      display: grid; place-items: center; width: 112px; height: 112px; padding: 5px;
+      border-radius: 30px; background: #fff;
+      box-shadow: 0 18px 58px rgba(0,0,0,.32), 0 0 0 1px rgba(255,255,255,.3);
+      animation: sunu-logo-jiggle 1.08s cubic-bezier(.2,.8,.25,1) both;
+    }
+    .launch-logo img { display: block; width: 100%; height: 100%; border-radius: 25px; }
+    .launch-content h2 {
+      margin: 22px 0 5px; font-size: clamp(30px, 7vw, 42px); line-height: 1;
+      letter-spacing: -.055em; font-weight: 780;
+    }
+    .launch-sub {
+      margin: 0; color: rgba(255,255,255,.76); font-size: 14px; letter-spacing: .025em;
+    }
+    .launch-route { width: 174px; height: 38px; margin: 20px 0 9px; overflow: visible; }
+    .launch-route path {
+      fill: none; stroke: rgba(255,255,255,.64); stroke-width: 2; stroke-linecap: round;
+      stroke-dasharray: 4 7; animation: sunu-route-draw 1.3s ease-out both;
+    }
+    .launch-route circle {
+      fill: #f5a623; filter: drop-shadow(0 0 5px rgba(245,166,35,.8));
+      animation: sunu-glow-pulse .9s ease-in-out infinite;
+      transform-box: fill-box; transform-origin: center;
+    }
+    .launch-caption {
+      margin: 0; color: rgba(255,255,255,.58); font-size: 10px;
+      letter-spacing: .22em; text-transform: uppercase;
+    }
+    @keyframes sunu-logo-jiggle {
+      0% { transform: translateY(14px) scale(.78) rotate(-8deg); opacity: 0; }
+      42% { transform: translateY(-5px) scale(1.06) rotate(3deg); opacity: 1; }
+      62% { transform: translateY(2px) scale(.98) rotate(-2deg); }
+      80% { transform: translateY(-1px) scale(1.01) rotate(1deg); }
+      100% { transform: none; opacity: 1; }
+    }
+    @keyframes sunu-route-draw { from { stroke-dashoffset: 110; } to { stroke-dashoffset: 0; } }
+    @keyframes sunu-glow-pulse { 50% { transform: scale(1.12); opacity: .7; } }
+    .system-banner {
+      position: fixed; z-index: 11000; left: 50%; width: min(94vw, 440px);
+      transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px; border: 1px solid rgba(0,0,0,.1); border-radius: 12px;
+      background: #fff; color: #1a1a1a; box-shadow: 0 8px 26px rgba(0,0,0,.2);
+      font-size: .78rem; line-height: 1.35;
+    }
+    .system-banner[hidden] { display: none !important; }
+    #offlineNotice {
+      top: calc(10px + var(--safe-top)); justify-content: center;
+      border-color: #fed7aa; background: #fff7ed; color: #9a3412; text-align: center;
+    }
+    #updateNotice { bottom: calc(14px + var(--safe-bottom)); }
+    #updateNotice span { flex: 1; }
+    .system-banner button {
+      flex-shrink: 0; border: 0; border-radius: 8px; padding: 7px 10px;
+      background: #0b3d91; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .system-banner .dismiss-update { padding: 5px 7px; background: transparent; color: #555; }
+    @media (prefers-reduced-motion: reduce) {
+      .launch-logo, .launch-route path, .launch-route circle { animation: none !important; }
+      #launchIntro { transition-duration: .01ms; }
+    }
     #dlg {
       position: fixed; inset: 0; margin: auto; border: 1px solid var(--line);
       border-radius: 14px; background: #fff; color: var(--text);
@@ -213,6 +292,18 @@
   </style>
 </head>
 <body>
+  <div id="launchIntro" aria-hidden="true">
+    <div class="launch-content">
+      <div class="launch-logo"><img src="icon.svg?v=4" alt=""></div>
+      <h2>SunuCarbu</h2>
+      <p class="launch-sub">Les stations du Sénégal, à portée de route.</p>
+      <svg class="launch-route" viewBox="0 0 174 38" aria-hidden="true">
+        <path d="M3 29 C32 29 28 8 57 8 S79 31 106 23 S139 5 171 11"></path>
+        <circle cx="171" cy="11" r="4"></circle>
+      </svg>
+      <p class="launch-caption">Stations · prix · disponibilité</p>
+    </div>
+  </div>
   <header>
     <div class="brand-line">
       <svg class="logo" viewBox="0 0 512 512" width="42" height="42" aria-label="SunuCarbu" role="img">
@@ -267,6 +358,14 @@
     <div id="map"></div>
   </div>
   <div id="notice"></div>
+  <div id="offlineNotice" class="system-banner" role="status" aria-live="polite" hidden>
+    Connexion indisponible. La carte et les données en ligne peuvent ne pas être à jour.
+  </div>
+  <div id="updateNotice" class="system-banner" role="status" aria-live="polite" hidden>
+    <span>Une nouvelle version de SunuCarbu est prête.</span>
+    <button type="button" id="btnUpdate">Actualiser</button>
+    <button type="button" id="btnDismissUpdate" class="dismiss-update" aria-label="Plus tard">×</button>
+  </div>
   <div id="dlg" hidden>
     <h3>Signaler la disponibilité</h3>
     <p id="dlgDesc" class="note" style="margin:0 0 4px"></p>
@@ -310,5 +409,58 @@
   <script src="stations-marques-complementaires.js"></script>
   <script src="frontiere-senegal.js"></script>
   <script src="sunucarbu-app.js"></script>
+  <script>
+    (() => {
+      const intro = document.getElementById("launchIntro");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => {
+        if (!intro) return;
+        intro.classList.add("is-leaving");
+        window.setTimeout(() => intro.remove(), reducedMotion ? 20 : 500);
+      }, reducedMotion ? 250 : 2450);
+
+      const offlineNotice = document.getElementById("offlineNotice");
+      const updateNotice = document.getElementById("updateNotice");
+      const updateButton = document.getElementById("btnUpdate");
+      const dismissUpdateButton = document.getElementById("btnDismissUpdate");
+      const updateOfflineNotice = () => {
+        offlineNotice.hidden = navigator.onLine;
+      };
+      window.addEventListener("offline", updateOfflineNotice);
+      window.addEventListener("online", updateOfflineNotice);
+      updateOfflineNotice();
+
+      updateButton.addEventListener("click", () => window.location.reload());
+      dismissUpdateButton.addEventListener("click", () => {
+        updateNotice.hidden = true;
+      });
+
+      if (!("serviceWorker" in navigator)) return;
+
+      let hasController = Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        hasController = true;
+      });
+
+      navigator.serviceWorker.register("./service-worker.js", {
+        scope: "./",
+        updateViaCache: "none"
+      }).then((registration) => {
+        const showUpdateNotice = () => {
+          if (hasController) updateNotice.hidden = false;
+        };
+        if (registration.waiting) showUpdateNotice();
+        registration.addEventListener("updatefound", () => {
+          const worker = registration.installing;
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed") showUpdateNotice();
+          });
+        });
+      }).catch((error) => {
+        console.error("SunuCarbu service worker registration failed:", error);
+      });
+    })();
+  </script>
 </body>
 </html>
