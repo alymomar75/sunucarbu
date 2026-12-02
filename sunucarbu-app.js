@@ -41,19 +41,35 @@ const SHARED = {
   let routeRequestId = 0;
   const group = L.layerGroup();
   const map = L.map("map", { doubleClickZoom: false, minZoom: 6 }).setView([14.5, -14.5], 7);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap"
-  }).addTo(map);
+  });
+  const satelliteLayer = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom: 19,
+      attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+    }
+  );
+  osmLayer.addTo(map);
   group.addTo(map);
 
+  const overlayLayers = { "Stations-service": group };
   try {
     if (window.sunuCarbuSenegalBoundary) {
-      L.geoJSON(window.sunuCarbuSenegalBoundary, {
+      const boundaryLayer = L.geoJSON(window.sunuCarbuSenegalBoundary, {
         style: { color: "#16834d", weight: 1.5, fillOpacity: 0.03 }
-      }).addTo(map);
+      });
+      boundaryLayer.addTo(map);
+      overlayLayers["Frontière du Sénégal"] = boundaryLayer;
     }
   } catch (e) {}
+  L.control.layers(
+    { "OpenStreetMap": osmLayer, "Satellite (Esri World Imagery)": satelliteLayer },
+    overlayLayers,
+    { collapsed: true, position: "bottomleft" }
+  ).addTo(map);
 
   const $ = (id) => document.getElementById(id);
   const notice = $("notice");
