@@ -35,6 +35,8 @@ const SHARED = {
   let activeBrandFilter = "";
   let userPos = null;
   let userMarker = null;
+  let userHeading = null;
+  let compassListening = false;
   let routeLayers = [];
   let routeOptions = [];
   let routeController = null;
@@ -551,6 +553,73 @@ const SHARED = {
   if (qElem) qElem.addEventListener("input", applyFilters);
 
   const btnLocate = $("btnLocate");
+  const compassDirections = [
+    { short: "N", label: "Nord" },
+    { short: "NE", label: "Nord-est" },
+    { short: "E", label: "Est" },
+    { short: "SE", label: "Sud-est" },
+    { short: "S", label: "Sud" },
+    { short: "SO", label: "Sud-ouest" },
+    { short: "O", label: "Ouest" },
+    { short: "NO", label: "Nord-ouest" }
+  ];
+
+  function compassDirection(heading) {
+    const index = Math.round((((heading % 360) + 360) % 360) / 45) % compassDirections.length;
+    return compassDirections[index];
+  }
+
+  function updateUserMarker() {
+    if (!userMarker) return;
+    const direction = userHeading === null ? null : compassDirection(userHeading);
+    const arrow = direction
+      ? `<svg class="user-heading-arrow" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 1 L31 28 L21 23 L11 28 Z" fill="#2563eb" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" transform="rotate(${userHeading} 21 21)"></path></svg>`
+      : "";
+    const label = direction ? `<span class="user-heading-label">${direction.short}</span>` : "";
+    userMarker.options.title = direction
+      ? `Votre position · Direction ${direction.label}`
+      : "Votre position · Orientation de la boussole en attente";
+    userMarker.setIcon(L.divIcon({
+      className: "",
+      html: `<span class="user-heading-wrap">${arrow}<span class="user-heading-dot"></span>${label}</span>`,
+      iconSize: [54, 44],
+      iconAnchor: [21, 21]
+    }));
+    const markerElement = userMarker.getElement();
+    if (markerElement) markerElement.title = userMarker.options.title;
+    userMarker.setPopupContent(direction
+      ? `<strong>Vous êtes ici</strong><br>Direction : ${direction.label}`
+      : "<strong>Vous êtes ici</strong><br>Orientation de la boussole en attente");
+  }
+
+  function handleCompassOrientation(event) {
+    let heading = Number.isFinite(event.webkitCompassHeading) ? event.webkitCompassHeading : NaN;
+    if (!Number.isFinite(heading) && event.absolute && Number.isFinite(event.alpha)) {
+      heading = 360 - event.alpha;
+    }
+    if (!Number.isFinite(heading)) return;
+    userHeading = ((heading % 360) + 360) % 360;
+    updateUserMarker();
+  }
+
+  async function enableCompass() {
+    if (compassListening) return true;
+    if (!window.DeviceOrientationEvent || !window.isSecureContext) return false;
+    try {
+      if (typeof window.DeviceOrientationEvent.requestPermission === "function") {
+        const permission = await window.DeviceOrientationEvent.requestPermission();
+        if (permission !== "granted") return false;
+      }
+      window.addEventListener("deviceorientation", handleCompassOrientation, true);
+      window.addEventListener("deviceorientationabsolute", handleCompassOrientation, true);
+      compassListening = true;
+      return true;
+    } catch (error) {
+      console.warn("Impossible d’activer la boussole.", error);
+      return false;
+    }
+  }
+
   function setUserPosition(lat, lon, centerMap) {
     userPos = { lat, lon };
     if (userMarker) {
@@ -558,26 +627,32 @@ const SHARED = {
     } else {
       const blueIcon = L.divIcon({
         className: "",
-        html: `<span style="display:block;width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px #2563eb,0 2px 8px rgba(0,0,0,.35)"></span>`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
+        html: `<span class="user-heading-wrap"><span class="user-heading-dot"></span></span>`,
+        iconSize: [54, 44],
+        iconAnchor: [21, 21]
       });
       userMarker = L.marker([lat, lon], { icon: blueIcon, zIndexOffset: 1000, title: "Votre position" }).addTo(map);
       userMarker.bindPopup("<strong>Vous êtes ici</strong>");
     }
+    updateUserMarker();
     if (centerMap) map.setView([lat, lon], 14);
     renderList();
   }
 
   if (btnLocate) {
-    btnLocate.onclick = () => {
+    btnLocate.onclick = async () => {
       if (!navigator.geolocation) return showNotice("Géolocalisation indisponible");
+      const compassReady = await enableCompass();
       showNotice("Localisation en cours…");
       navigator.geolocation.getCurrentPosition((pos) => {
         const lat = pos.coords.latitude;
         const lon = pos.coords.longitude;
         setUserPosition(lat, lon, true);
-        showNotice("Position affichée · stations triées par proximité");
+        showNotice(compassReady
+          ? userHeading === null
+            ? "Position affichée · cap de la boussole en attente"
+            : `Position affichée · direction ${compassDirection(userHeading).label}`
+          : "Position affichée · boussole indisponible ou autorisation refusée");
       }, () => showNotice("Impossible d'obtenir votre position"), {
         enableHighAccuracy: true,
         timeout: 12000,
@@ -588,8 +663,9 @@ const SHARED = {
 
   const btnRoute = $("btnRoute");
   if (btnRoute) {
-    btnRoute.onclick = () => {
+    btnRoute.onclick = async () => {
       if (!selected) return;
+      await enableCompass();
       if (userPos) {
         calculateRoute();
         return;
