@@ -180,6 +180,11 @@
         grid-template-rows: minmax(34%, 38%) 1fr;
         height: calc(100dvh - 48px - 34px - var(--safe-top) - var(--safe-bottom));
       }
+      .leaflet-control-attribution {
+        width: calc(100vw - 84px); max-width: calc(100vw - 84px); padding: 2px 4px;
+        white-space: normal; font-size: 0.58rem; line-height: 1.2; text-align: right;
+      }
+      .leaflet-bottom.leaflet-right { top: 0; bottom: auto; }
       aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 10px; }
       header { padding: 6px 10px; min-height: 44px; }
       header h1 { font-size: 0.9rem; }
