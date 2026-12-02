@@ -19,6 +19,7 @@
     "Puma Energy": { color: "#d81e05", logo: "assets/brands/puma.png", initials: "PUMA" },
     "PETROSEN": { color: "#006d8f", logo: "assets/brands/petrosen.png", initials: "PETRO" },
     "Séné Pétrole": { color: "#008a3e", logo: "assets/brands/senepetrole.png", initials: "SP" },
+    "SENOIL": { color: "#08783e", logo: "assets/brands/senoil.png", initials: "SENOIL" },
     "Oryx Energies": { color: "#e36b22", logo: "assets/brands/oryx.png", initials: "ORYX" },
     "Autres (OSM)": { color: "#465a50", initials: "OSM" }
   };
@@ -505,6 +506,7 @@ const SHARED = {
       normalize(window.sunuCarbuToubaOilStations, "Touba"),
       normalize(window.sunuCarbuZenStations, "Zen"),
       normalize(window.sunuCarbuSenePetroleStations, "Séné Pétrole"),
+      normalize(window.sunuCarbuSenoilStations, "SENOIL"),
       normalize(window.sunuCarbuPumaStations, "Puma Energy"), // <--- Virgule ajoutée ici
       normalize(window.sunuCarbuComplementaryBrandStations, "Complementaires")
     ];
