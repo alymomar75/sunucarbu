@@ -2,7 +2,8 @@ window.sunuCarbuShellStations = (function(){
   var S = [].concat(
     window.sunuCarbuShellPart1 || [],
     window.sunuCarbuShellPart2 || [],
-    window.sunuCarbuShellPart3 || []
+    window.sunuCarbuShellPart3 || [],
+    [["NIACOULRAB","Shell Niacoulrab","Niacoulrab",14.7862551,-17.2811498]]
   );
   return S.map(function(r){
     return {
