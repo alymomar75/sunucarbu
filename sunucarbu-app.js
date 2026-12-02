@@ -55,19 +55,17 @@ const SHARED = {
   osmLayer.addTo(map);
   group.addTo(map);
 
-  const overlayLayers = { "Stations-service": group };
   try {
     if (window.sunuCarbuSenegalBoundary) {
       const boundaryLayer = L.geoJSON(window.sunuCarbuSenegalBoundary, {
         style: { color: "#16834d", weight: 1.5, fillOpacity: 0.03 }
       });
       boundaryLayer.addTo(map);
-      overlayLayers["Frontière du Sénégal"] = boundaryLayer;
     }
   } catch (e) {}
   L.control.layers(
     { "OpenStreetMap": osmLayer, "Satellite (Esri World Imagery)": satelliteLayer },
-    overlayLayers,
+    {},
     { collapsed: true, position: "bottomleft" }
   ).addTo(map);
 
