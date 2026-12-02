@@ -1,6 +1,6 @@
 window.sunuCarbuStarStations = [
   { id: "star-ouest-foire", brand: "Star Oil", name: "Star Oil Ouest Foire", address: "Cité Air Afrique N°B47, Ouest Foire, Dakar", lon: -17.4722, lat: 14.7395, country: "Sénégal", source: "Données fournies par l’utilisateur (non vérifiées)" },
-  { id: "star-route-ouakam", brand: "Star Oil", name: "Star Oil Route de Ouakam", address: "Route de Ouakam, Dakar", lon: -17.4660, lat: 14.7190, country: "Sénégal", source: "Données fournies par l’utilisateur (non vérifiées)" },
+  { id: "star-route-ouakam", brand: "Star Oil", name: "Star Oil Route de Ouakam", address: "Route de Ouakam, Dakar", lon: -17.467170520075076, lat: 14.697258800781903, country: "Sénégal", source: "Données fournies par l’utilisateur (non vérifiées)" },
   { id: "star-hann", brand: "Star Oil", name: "Star Oil Hann", address: "Hann, Dakar", lon: -17.4350, lat: 14.7080, country: "Sénégal", source: "Données fournies par l’utilisateur (non vérifiées)" },
   { id: "star-abass-ndao", brand: "Star Oil", name: "Star Oil Abass Ndao", address: "Avenue Cheikh Anta Diop / Abass Ndao, Dakar", lon: -17.454488316003406, lat: 14.686262833280182, country: "Sénégal", source: "Données fournies par l’utilisateur (non vérifiées)" },
   { id: "star-cyrnos", brand: "Star Oil", name: "Star Oil Cyrnos", address: "Dakar Plateau", lon: -17.437650869493552, lat: 14.686513462105733, country: "Sénégal", source: "Données fournies par l’utilisateur (non vérifiées)" },
