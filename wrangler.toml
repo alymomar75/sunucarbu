@@ -1,0 +1,24 @@
+name = "sunucarbu-reports"
+main = "worker/index.js"
+compatibility_date = "2026-12-12"
+workers_dev = true
+
+[vars]
+JSONBIN_BIN_ID = "6ae29494ffd5d1605394576e"
+ALLOWED_ORIGIN = "https://alymomar75.github.io"
+
+[[ratelimits]]
+name = "REPORTS_READ_LIMITER"
+namespace_id = "202612121501"
+
+[ratelimits.simple]
+limit = 60
+period = 60
+
+[[ratelimits]]
+name = "REPORTS_WRITE_LIMITER"
+namespace_id = "202612121502"
+
+[ratelimits.simple]
+limit = 10
+period = 60

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alymomar75.github.io/sunucarbu/sitemap.xml

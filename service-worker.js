@@ -32,6 +32,8 @@ self.addEventListener("fetch", (event) => {
       const response = await fetch(request);
       if (response.ok) return response;
 
+      if (response.status === 404) return response;
+
       console.warn("SunuCarbu page request returned HTTP", response.status);
       return await caches.match(OFFLINE_URL) || response;
     } catch (error) {

@@ -1,26 +1,47 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5HT26XKVPL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-5HT26XKVPL');
-</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="SunuCarbu">
+  <meta name="google-site-verification" content="KqpgogTTE8FVNanPS4D6xZVjf-7QagnBKxBqYE4z6M0">
+  <title>Carburant au Sénégal : stations-service, prix et pénuries | SunuCarbu</title>
+  <meta name="description" content="Trouvez une station-service à Dakar et partout au Sénégal. Carte, prix officiels de l’essence et du gasoil, pénuries signalées.">
+  <link rel="canonical" href="https://alymomar75.github.io/sunucarbu/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_SN">
+  <meta property="og:site_name" content="SunuCarbu">
+  <meta property="og:title" content="Carburant au Sénégal : stations-service, prix et pénuries | SunuCarbu">
+  <meta property="og:description" content="Trouvez une station-service à Dakar et partout au Sénégal. Carte, prix officiels de l’essence et du gasoil, pénuries signalées.">
+  <meta property="og:url" content="https://alymomar75.github.io/sunucarbu/">
+  <meta property="og:image" content="https://alymomar75.github.io/sunucarbu/assets/sunucarbu-social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Carburant au Sénégal : stations-service, prix et pénuries | SunuCarbu">
+  <meta name="twitter:description" content="Trouvez une station-service à Dakar et partout au Sénégal. Carte, prix officiels de l’essence et du gasoil, pénuries signalées.">
+  <meta name="twitter:url" content="https://alymomar75.github.io/sunucarbu/">
+  <meta name="twitter:image" content="https://alymomar75.github.io/sunucarbu/assets/sunucarbu-social.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SunuCarbu",
+      "url": "https://alymomar75.github.io/sunucarbu/",
+      "description": "Carte des stations-service au Sénégal, prix officiels du carburant et signalements de pénuries.",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "fr",
+      "image": "https://alymomar75.github.io/sunucarbu/assets/sunucarbu-social.png"
+    }
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=4">
   <link rel="apple-touch-icon" href="icon.svg?v=4">
-  <title>SunuCarbu — Stations-service Sénégal</title>
-  <meta name="description" content="Carte des stations-service du Sénégal : disponibilité, pénuries signalées et prix officiels.">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <style>
     :root {
@@ -86,6 +107,43 @@
     .leaflet-control-layers-expanded { padding: 8px 10px; }
     .leaflet-control-layers label { color: #222; font-size: 0.75rem; }
     .leaflet-control-layers-toggle { opacity: 0.85; }
+    .seo-content {
+      max-width: 960px; margin: 0 auto; padding: 28px 20px 36px;
+      color: #333; font-size: 0.95rem; line-height: 1.7;
+    }
+    .seo-content h2 { margin: 0 0 12px; color: #111; font-size: 1.45rem; line-height: 1.3; }
+    .seo-content p { margin: 0 0 18px; }
+    .seo-content h3 { margin: 18px 0 8px; color: #111; font-size: 1.05rem; }
+    .seo-content dl { margin: 0; }
+    .seo-content dt { margin-top: 12px; color: #111; font-weight: 700; }
+    .seo-content dd { margin: 2px 0 0; }
+    .site-footer { display: flex; justify-content: center; padding: 0 20px 24px; }
+    .site-footer button {
+      padding: 8px 12px; border: 1px solid #6b7280; border-radius: 8px;
+      background: #fff; color: #111; font: inherit; font-size: 0.85rem; cursor: pointer;
+    }
+    .cookie-banner {
+      position: fixed; z-index: 11001; left: 50%; bottom: calc(14px + var(--safe-bottom));
+      transform: translateX(-50%); display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 16px; width: min(94vw, 680px); padding: 16px;
+      border: 1px solid rgba(0,0,0,.16); border-radius: 14px;
+      background: #fff; color: #1a1a1a; box-shadow: 0 8px 26px rgba(0,0,0,.24);
+    }
+    .cookie-banner[hidden] { display: none !important; }
+    .cookie-banner h2 { margin: 0 0 4px; font-size: 1rem; }
+    .cookie-banner p { margin: 0; color: #374151; font-size: .85rem; line-height: 1.45; }
+    .cookie-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .cookie-actions button {
+      min-height: 40px; padding: 8px 12px; border: 1px solid #111;
+      border-radius: 8px; background: #fff; color: #111; font: inherit;
+      font-size: .82rem; font-weight: 650; cursor: pointer;
+    }
+    .cookie-actions #btnAcceptAnalytics { background: #111; color: #fff; }
+    @media (max-width: 600px) {
+      .cookie-banner { grid-template-columns: 1fr; gap: 12px; }
+      .cookie-actions { justify-content: stretch; }
+      .cookie-actions button { flex: 1 1 130px; }
+    }
     .search {
       width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
       background: #fafafa; color: var(--text); font-size: 0.85rem; margin-bottom: 8px;
@@ -357,6 +415,32 @@
     </aside>
     <div id="map"></div>
   </div>
+  <section class="seo-content" aria-labelledby="about-heading">
+    <h2 id="about-heading">Stations-service, prix et disponibilité du carburant au Sénégal</h2>
+    <p>SunuCarbu rassemble sur une carte interactive les stations-service répertoriées au Sénégal afin de vous aider à préparer vos déplacements. Pour rechercher une station-service Dakar ou ailleurs dans le pays, saisissez un nom, une ville ou une marque dans le champ de recherche, ou explorez directement la carte. Le bouton « Près de moi » peut centrer celle-ci autour de votre position si vous autorisez sa géolocalisation. Sélectionnez une station pour consulter les informations disponibles et, lorsque l’option est proposée, préparer un itinéraire. Les prix essence Sénégal et prix gasoil Sénégal figurant en haut de page sont présentés comme prix officiels avec un lien vers leur source gouvernementale ; ouvrez cette source pour vérifier leur actualité. Ces montants ne garantissent pas le prix pratiqué ni le stock d’une station donnée. La disponibilité affichée est déclarative et peut changer : la présence d’un marqueur ne confirme ni l’ouverture ni la présence de carburant. En cas de pénurie carburant Sénégal constatée, sélectionnez la station concernée puis utilisez « Signaler » pour partager son état. Un signalement décrit une observation et ne remplace pas une confirmation directe auprès de la station. Avant de vous déplacer, vérifiez les informations les plus récentes et contactez la station si nécessaire.</p>
+    <h3>Questions fréquentes</h3>
+    <dl>
+      <dt>Comment trouver une station-service à Dakar ?</dt>
+      <dd>Recherchez un nom, une ville ou une marque, ou déplacez-vous sur la carte et sélectionnez une station pour consulter les informations disponibles.</dd>
+      <dt>Quels sont les prix du Super et du gasoil ?</dt>
+      <dd>Les prix affichés en haut de la page sont accompagnés d’un lien vers la source gouvernementale. Consultez cette source pour vérifier les montants et leur actualité.</dd>
+      <dt>Comment signaler une pénurie de carburant ?</dt>
+      <dd>Sélectionnez la station concernée sur la carte ou dans la liste, puis utilisez le bouton « Signaler » pour transmettre l’état observé.</dd>
+    </dl>
+  </section>
+  <footer class="site-footer">
+    <button type="button" id="btnCookieSettings">Paramètres des cookies</button>
+  </footer>
+  <section id="cookieBanner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookieHeading" hidden>
+    <div>
+      <h2 id="cookieHeading">Mesure d’audience</h2>
+      <p>Google Analytics est activé uniquement si vous l’acceptez. Votre choix est mémorisé sur cet appareil et peut être modifié ici.</p>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" id="btnRejectAnalytics">Refuser</button>
+      <button type="button" id="btnAcceptAnalytics">Accepter la mesure d’audience</button>
+    </div>
+  </section>
   <div id="notice"></div>
   <div id="offlineNotice" class="system-banner" role="status" aria-live="polite" hidden>
     Connexion indisponible. La carte et les données en ligne peuvent ne pas être à jour.
@@ -408,16 +492,23 @@
   <script src="SENOIL.js"></script>
   <script src="stations-marques-complementaires.js"></script>
   <script src="frontiere-senegal.js"></script>
+  <script src="reports-config.js"></script>
   <script src="sunucarbu-app.js"></script>
   <script>
     (() => {
       const intro = document.getElementById("launchIntro");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.setTimeout(() => {
+      const hideIntro = () => {
         if (!intro) return;
+        window.clearTimeout(introTimeout);
         intro.classList.add("is-leaving");
-        window.setTimeout(() => intro.remove(), reducedMotion ? 20 : 500);
-      }, reducedMotion ? 250 : 2450);
+        window.setTimeout(() => intro.remove(), 500);
+      };
+      const introTimeout = window.setTimeout(hideIntro, 12000);
+      if (window.sunuCarbuMapReady) {
+        window.sunuCarbuMapReady.then(hideIntro, hideIntro);
+      } else {
+        hideIntro();
+      }
 
       const offlineNotice = document.getElementById("offlineNotice");
       const updateNotice = document.getElementById("updateNotice");
@@ -460,6 +551,104 @@
       }).catch((error) => {
         console.error("SunuCarbu service worker registration failed:", error);
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const measurementId = "G-5HT26XKVPL";
+      const consentKey = "sunucarbu-analytics-consent-v1";
+      const banner = document.getElementById("cookieBanner");
+      const settingsButton = document.getElementById("btnCookieSettings");
+      const rejectButton = document.getElementById("btnRejectAnalytics");
+      const acceptButton = document.getElementById("btnAcceptAnalytics");
+      let analyticsLoaded = false;
+
+      const readConsent = () => {
+        try {
+          const value = localStorage.getItem(consentKey);
+          return value === "granted" || value === "denied" ? value : null;
+        } catch (error) {
+          console.warn("SunuCarbu could not read analytics consent:", error);
+          return null;
+        }
+      };
+
+      const saveConsent = (value) => {
+        try {
+          localStorage.setItem(consentKey, value);
+        } catch (error) {
+          console.warn("SunuCarbu could not save analytics consent:", error);
+        }
+      };
+
+      const clearAnalyticsCookies = () => {
+        document.cookie.split(";").forEach((cookie) => {
+          const name = cookie.split("=")[0].trim();
+          if (name !== "_ga" && !name.startsWith("_ga_")) return;
+          document.cookie = `${name}=; Max-Age=0; path=/`;
+          document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}`;
+        });
+      };
+
+      const enableAnalytics = () => {
+        window[`ga-disable-${measurementId}`] = false;
+        if (analyticsLoaded) {
+          window.gtag("consent", "update", {
+            analytics_storage: "granted",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+          });
+          return;
+        }
+
+        analyticsLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){ window.dataLayer.push(arguments); };
+        window.gtag("consent", "default", {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        });
+        window.gtag("js", new Date());
+        window.gtag("config", measurementId);
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+        document.head.appendChild(script);
+      };
+
+      const chooseConsent = (value) => {
+        saveConsent(value);
+        if (banner) banner.hidden = true;
+        if (value === "granted") {
+          enableAnalytics();
+          return;
+        }
+        window[`ga-disable-${measurementId}`] = true;
+        if (window.gtag) {
+          window.gtag("consent", "update", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+          });
+        }
+        clearAnalyticsCookies();
+      };
+
+      const consent = readConsent();
+      if (consent === "granted") enableAnalytics();
+      else if (consent === "denied") window[`ga-disable-${measurementId}`] = true;
+      else if (banner) banner.hidden = false;
+
+      settingsButton.addEventListener("click", () => {
+        if (banner) banner.hidden = false;
+      });
+      rejectButton.addEventListener("click", () => chooseConsent("denied"));
+      acceptButton.addEventListener("click", () => chooseConsent("granted"));
     })();
   </script>
 </body>

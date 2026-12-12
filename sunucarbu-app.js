@@ -25,9 +25,7 @@
   };
 
 const SHARED = {
-    binId: "6ae29494ffd5d1605394576e",
-    apiKey: "$2a$10$EYAsG1bBdPaO478pnrZsMOxcEayPOeJtlI7Kb99lw/dfbCKPBk4Ea",
-    base: "https://api.jsonbin.io/v3/b"
+    endpoint: (window.SUNUCARBU_REPORTS_API || "").replace(/\/+$/, "")
   };
 
   let stations = [];
@@ -55,6 +53,25 @@ const SHARED = {
       attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
     }
   );
+  let resolveStationLayersReady;
+  const stationLayersReady = new Promise((resolve) => {
+    resolveStationLayersReady = resolve;
+  });
+  window.sunuCarbuMapReady = new Promise((resolve) => {
+    let tilesReady = false;
+    let stationsReady = false;
+    const resolveWhenReady = () => {
+      if (tilesReady && stationsReady) resolve();
+    };
+    osmLayer.once("load", () => {
+      tilesReady = true;
+      resolveWhenReady();
+    });
+    stationLayersReady.then(() => {
+      stationsReady = true;
+      resolveWhenReady();
+    });
+  });
   osmLayer.addTo(map);
   group.addTo(map);
 
@@ -528,27 +545,34 @@ const SHARED = {
   }
 
   async function fetchShared() {
-    if (!SHARED.binId || !SHARED.apiKey) return;
+    if (!SHARED.endpoint) return;
     try {
-      const res = await fetch(`${SHARED.base}/${SHARED.binId}/latest`, {
-        headers: { "X-Master-Key": SHARED.apiKey }
-      });
-      if (!res.ok) return;
+      const res = await fetch(`${SHARED.endpoint}/reports`);
+      if (!res.ok) throw new Error(`Reports API returned HTTP ${res.status}`);
       const data = await res.json();
       sharedCache = data.record || data || {};
-    } catch (e) { console.warn(e); }
+    } catch (error) {
+      console.warn("SunuCarbu shared reports could not be loaded:", error);
+    }
   }
 
-  async function pushShared(all) {
-    if (!SHARED.binId || !SHARED.apiKey) return false;
+  async function pushShared(stationKey, report) {
+    if (!SHARED.endpoint) return false;
     try {
-      const res = await fetch(`${SHARED.base}/${SHARED.binId}`, {
+      const res = await fetch(`${SHARED.endpoint}/reports`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json", "X-Master-Key": SHARED.apiKey },
-        body: JSON.stringify(all)
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stationKey, report })
       });
+      if (!res.ok) {
+        console.error(`SunuCarbu report was not shared (HTTP ${res.status}).`);
+        return false;
+      }
       return res.ok;
-    } catch { return false; }
+    } catch (error) {
+      console.error("SunuCarbu report could not be shared:", error);
+      return false;
+    }
   }
 
   const qElem = $("q");
@@ -719,29 +743,40 @@ const SHARED = {
         availability: availEl ? availEl.value : "available",
         fuel: fuelEl ? fuelEl.value : "",
         timestamp: Date.now(),
-        shared: !!(SHARED.binId && SHARED.apiKey)
+        shared: !!SHARED.endpoint
       };
       const local = getLocal();
       local[selected.key] = entry;
       localStorage.setItem("sunucarbu-local-reports-v1", JSON.stringify(local));
       sharedCache[selected.key] = entry;
-      const ok = await pushShared(sharedCache);
+      const ok = await pushShared(selected.key, entry);
       const dlg = $("dlg");
       if (dlg) dlg.hidden = true;
       refreshMarkers();
       selectStation(selected, false);
-      showNotice(ok ? "Signalement partagé avec tous." : (SHARED.binId ? "Enregistré localement (partage échoué)." : "Enregistré sur cet appareil."));
+      showNotice(ok
+        ? "Signalement partagé avec tous."
+        : SHARED.endpoint
+          ? "Enregistré sur cet appareil (partage indisponible)."
+          : "Enregistré sur cet appareil (partage en ligne non configuré).");
     };
   }
 
   window.sunuCarbuReloadStations = function(){ loadStations(); };
   (async () => {
-    await fetchShared();
     loadStations();
+    const sharedLoad = fetchShared();
     Promise.allSettled([
       window.sunuCarbuShellReady,
       window.sunuCarbuTotalReady
-    ]).then(function(){ loadStations(); });
+    ]).then(function(){
+      loadStations();
+      requestAnimationFrame(() => requestAnimationFrame(resolveStationLayersReady));
+    });
+    sharedLoad.then(() => {
+      refreshMarkers();
+      if (selected) selectStation(selected, false);
+    });
     setInterval(async () => {
       await fetchShared();
       refreshMarkers();
