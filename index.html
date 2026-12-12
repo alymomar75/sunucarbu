@@ -642,7 +642,6 @@
       const consent = readConsent();
       if (consent === "granted") enableAnalytics();
       else if (consent === "denied") window[`ga-disable-${measurementId}`] = true;
-      else if (banner) banner.hidden = false;
 
       settingsButton.addEventListener("click", () => {
         if (banner) banner.hidden = false;
